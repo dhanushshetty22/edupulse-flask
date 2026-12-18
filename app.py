@@ -168,7 +168,7 @@ def train(rows):
                 mae=float(np.abs(yb - pr).mean()), bmae=float(np.abs(yb - ya.mean()).mean()),
                 acc=float((ta == pa).mean()), bacc=float((ta == maj).mean()),
                 pc=[dict(p=float(p[i]), r=float(r[i]), f=float(f[i]), n=int(n[i])) for i in range(3)],
-                macro=[float(p.mean()), float(r.mean()), float(f.mean())],
+                macro=[float(p[n > 0].mean()), float(r[n > 0].mean()), float(f[n > 0].mean())],
                 pts=[[float(a), float(b)] for a, b in zip(yb, pr)], nt=len(yb), ntr=len(ya))
 
 
